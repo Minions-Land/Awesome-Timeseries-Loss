@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "awesome-timeseries-loss"
+version = "0.1.0"
+description = "Agentic GPU workflow for discovering orthogonal loss functions in long-term time-series forecasting."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "Minions-Land" }
+]
+keywords = [
+  "time-series",
+  "loss-functions",
+  "forecasting",
+  "multi-objective-optimization",
+  "gpu",
+  "pareto",
+  "loss-landscape"
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+dependencies = [
+  "numpy>=1.23",
+  "tomli>=2.0; python_version<'3.11'"
+]
+
+[project.optional-dependencies]
+gpu = ["torch>=2.1"]
+dev = ["pytest>=7", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/Minions-Land/Awesome-Timeseries-Loss"
+Repository = "https://github.com/Minions-Land/Awesome-Timeseries-Loss"
+
+[project.scripts]
+atl-graph = "awesome_timeseries_loss.cli:graph"
+atl-loss-bank = "awesome_timeseries_loss.cli:loss_bank"
+atl-workflow = "awesome_timeseries_loss.cli:workflow"
+atl-refresh = "awesome_timeseries_loss.cli:refresh"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+awesome_timeseries_loss = ["registries/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+

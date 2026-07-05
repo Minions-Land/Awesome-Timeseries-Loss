@@ -1,0 +1,7 @@
+interface:
+  display_name: "Multi-Order Loss Landscape"
+  short_description: "Discover orthogonal TSF loss axes"
+  default_prompt: "Use $multi-order-loss-landscape to analyze a time-series dataset's multi-order loss landscape and propose normalized multi-objective losses."
+
+policy:
+  allow_implicit_invocation: true

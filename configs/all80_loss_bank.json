@@ -1,0 +1,18 @@
+{
+  "description": "Default 80-feature loss landscape: 70 core multi-order/frequency losses plus 10 advanced GPU proxy losses.",
+  "orders": [-1, 0, 1],
+  "time_losses": "all",
+  "freq_losses": "all",
+  "include_advanced": true,
+  "sampling": {
+    "method": "sobol_or_qmc",
+    "variable_wise_quantiles": [0.05, 0.95],
+    "samples": 100000,
+    "chunk_size": 8192
+  },
+  "multi_gpu": {
+    "devices": "auto",
+    "batch_jobs": "auto"
+  }
+}
+

@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "name": "multi_order_loss_bank_core",
+  "description": "Core implemented loss registry for GPU multi-order time-series loss-landscape analysis.",
+  "time_metrics": [
+    {
+      "name": "mse",
+      "family": "point_moments",
+      "implemented": true,
+      "description": "Expected point-wise squared error."
+    },
+    {
+      "name": "rmse",
+      "family": "point_moments",
+      "implemented": true,
+      "description": "Square root of expected point-wise squared error."
+    },
+    {
+      "name": "mae",
+      "family": "sorted_cdf",
+      "implemented": true,
+      "description": "Expected absolute error via sorted CDF and prefix sums."
+    },
+    {
+      "name": "pinball_q10",
+      "family": "sorted_cdf",
+      "implemented": true,
+      "description": "Expected pinball loss at quantile 0.10."
+    },
+    {
+      "name": "pinball_q50",
+      "family": "sorted_cdf",
+      "implemented": true,
+      "description": "Expected pinball loss at quantile 0.50."
+    },
+    {
+      "name": "pinball_q90",
+      "family": "sorted_cdf",
+      "implemented": true,
+      "description": "Expected pinball loss at quantile 0.90."
+    },
+    {
+      "name": "direction_loss",
+      "family": "sign_counts",
+      "implemented": true,
+      "description": "One minus expected sign agreement."
+    },
+    {
+      "name": "corr_loss",
+      "family": "normalized_vectors",
+      "implemented": true,
+      "description": "One minus mean centered cosine similarity."
+    },
+    {
+      "name": "cosine_loss",
+      "family": "normalized_vectors",
+      "implemented": true,
+      "description": "One minus mean uncentered cosine similarity."
+    },
+    {
+      "name": "mean_gap",
+      "family": "path_distribution",
+      "implemented": true,
+      "description": "Absolute gap in per-path mean."
+    },
+    {
+      "name": "std_gap",
+      "family": "path_distribution",
+      "implemented": true,
+      "description": "Absolute gap in per-path standard deviation."
+    },
+    {
+      "name": "energy_gap",
+      "family": "path_distribution",
+      "implemented": true,
+      "description": "Absolute gap in RMS path energy."
+    },
+    {
+      "name": "wasserstein_proxy",
+      "family": "path_distribution",
+      "implemented": true,
+      "description": "Sorted-path L1 distribution proxy."
+    },
+    {
+      "name": "hist_kl",
+      "family": "path_distribution",
+      "implemented": true,
+      "description": "Histogram KL divergence to label distribution."
+    },
+    {
+      "name": "patch_mean_mse",
+      "family": "patch_stats",
+      "implemented": true,
+      "description": "Patch mean moment MSE."
+    },
+    {
+      "name": "patch_std_gap",
+      "family": "patch_stats",
+      "implemented": true,
+      "description": "Patch standard deviation gap."
+    },
+    {
+      "name": "haar_mse",
+      "family": "fixed_filter_stats",
+      "implemented": true,
+      "description": "Fixed Haar transform moment MSE."
+    },
+    {
+      "name": "lowpass_mse",
+      "family": "fixed_filter_stats",
+      "implemented": true,
+      "description": "EMA low-pass component moment MSE."
+    },
+    {
+      "name": "highpass_mse",
+      "family": "fixed_filter_stats",
+      "implemented": true,
+      "description": "EMA high-pass component moment MSE."
+    },
+    {
+      "name": "var_weighted_mse",
+      "family": "point_moments",
+      "implemented": true,
+      "description": "MSE weighted by per-time label variance."
+    }
+  ],
+  "frequency_metrics": [
+    {
+      "name": "full_mse",
+      "family": "fft_stats",
+      "implemented": true,
+      "description": "Full complex FFT moment MSE."
+    },
+    {
+      "name": "dc_mse",
+      "family": "fft_stats",
+      "implemented": true,
+      "description": "DC-bin FFT moment MSE."
+    },
+    {
+      "name": "low_mse",
+      "family": "fft_stats",
+      "implemented": true,
+      "description": "Low-band complex FFT moment MSE."
+    },
+    {
+      "name": "high_mse",
+      "family": "fft_stats",
+      "implemented": true,
+      "description": "High-band complex FFT moment MSE."
+    },
+    {
+      "name": "mag_full_mse",
+      "family": "fft_stats",
+      "implemented": true,
+      "description": "Full magnitude spectrum MSE."
+    },
+    {
+      "name": "mag_low_mse",
+      "family": "fft_stats",
+      "implemented": true,
+      "description": "Low-band magnitude spectrum MSE."
+    },
+    {
+      "name": "mag_high_mse",
+      "family": "fft_stats",
+      "implemented": true,
+      "description": "High-band magnitude spectrum MSE."
+    },
+    {
+      "name": "phase_cos_loss",
+      "family": "fft_stats",
+      "implemented": true,
+      "description": "One minus mean phase-unit cosine similarity."
+    },
+    {
+      "name": "centroid_gap",
+      "family": "fft_stats",
+      "implemented": true,
+      "description": "Spectral centroid gap."
+    },
+    {
+      "name": "entropy_gap",
+      "family": "fft_stats",
+      "implemented": true,
+      "description": "Spectral entropy gap."
+    }
+  ],
+  "advanced_features": [
+    {
+      "name": "quad:qdf_lowrank_mse",
+      "family": "lowrank_quadratic",
+      "implemented": true,
+      "description": "QDF-style low-rank quadratic proxy slot.",
+      "implementation": "gpu_proxy_kernel"
+    },
+    {
+      "name": "transform:top_component_mse",
+      "family": "linear_transform",
+      "implemented": true,
+      "description": "TransDF/Time-o1 style top component MSE slot.",
+      "implementation": "gpu_proxy_kernel"
+    },
+    {
+      "name": "transform:top_component_mae",
+      "family": "linear_transform",
+      "implemented": true,
+      "description": "TransDF/Time-o1 style top component MAE slot.",
+      "implementation": "gpu_proxy_kernel"
+    },
+    {
+      "name": "cp:filterbank_mse",
+      "family": "filterbank_conv",
+      "implemented": true,
+      "description": "CP fixed channel-filter-bank MSE slot.",
+      "implementation": "gpu_proxy_kernel"
+    },
+    {
+      "name": "cp:filterbank_corr_loss",
+      "family": "filterbank_conv",
+      "implemented": true,
+      "description": "CP fixed channel-filter-bank correlation slot.",
+      "implementation": "gpu_proxy_kernel"
+    },
+    {
+      "name": "align:soft_dtw_proto",
+      "family": "wavefront_dp",
+      "implemented": true,
+      "description": "Soft-DTW against label prototypes slot.",
+      "implementation": "gpu_proxy_kernel"
+    },
+    {
+      "name": "align:dilate_shape_proto",
+      "family": "wavefront_dp",
+      "implemented": true,
+      "description": "DILATE shape term against label prototypes slot.",
+      "implementation": "gpu_proxy_kernel"
+    },
+    {
+      "name": "align:dilate_time_proto",
+      "family": "wavefront_dp",
+      "implemented": true,
+      "description": "DILATE time term against label prototypes slot.",
+      "implementation": "gpu_proxy_kernel"
+    },
+    {
+      "name": "dist:sliced_wasserstein",
+      "family": "ot_projection",
+      "implemented": true,
+      "description": "DistDF-style sliced Wasserstein proxy slot.",
+      "implementation": "gpu_proxy_kernel"
+    },
+    {
+      "name": "dist:sinkhorn_proto",
+      "family": "sinkhorn_ot",
+      "implemented": true,
+      "description": "Entropic OT/Sinkhorn against label prototypes slot.",
+      "implementation": "gpu_proxy_kernel"
+    }
+  ],
+  "preference": [
+    "0:mse",
+    "1:mse",
+    "freq:low_mse",
+    "freq:mag_low_mse",
+    "0:corr_loss",
+    "1:corr_loss",
+    "0:std_gap",
+    "1:direction_loss",
+    "0:direction_loss",
+    "-1:mse"
+  ]
+}

@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Awesome Timeseries Loss"
+message: "If this workflow helps your research, please cite the repository."
+type: software
+authors:
+  - name: "Minions-Land"
+repository-code: "https://github.com/Minions-Land/Awesome-Timeseries-Loss"
+license: MIT
+version: 0.1.0
+date-released: 2026-07-05
